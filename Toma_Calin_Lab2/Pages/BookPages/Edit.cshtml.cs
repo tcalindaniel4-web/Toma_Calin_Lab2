@@ -1,12 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Toma_Calin_Lab2.Data;
 using Toma_Calin_Lab2.Models;
 
 namespace Toma_Calin_Lab2.Pages_BookPages
@@ -30,21 +25,21 @@ namespace Toma_Calin_Lab2.Pages_BookPages
                 return NotFound();
             }
 
-            var book =  await _context.Book.FirstOrDefaultAsync(m => m.ID == id);
+            var book = await _context.Book.FirstOrDefaultAsync(m => m.ID == id);
             if (book == null)
             {
                 return NotFound();
             }
             Book = book;
+            PopulateDropDowns();
             return Page();
         }
 
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
             {
+                PopulateDropDowns();
                 return Page();
             }
 
@@ -67,6 +62,17 @@ namespace Toma_Calin_Lab2.Pages_BookPages
             }
 
             return RedirectToPage("./Index");
+        }
+
+        private void PopulateDropDowns()
+        {
+            var authorList = _context.Author.Select(x => new
+            {
+                x.ID,
+                FullName = x.LastName + " " + x.FirstName
+            });
+            ViewData["AuthorID"] = new SelectList(authorList, "ID", "FullName");
+            ViewData["PublisherID"] = new SelectList(_context.Set<Publisher>(), "ID", "PublisherName");
         }
 
         private bool BookExists(int id)
