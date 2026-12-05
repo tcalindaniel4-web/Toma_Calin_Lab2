@@ -12,6 +12,15 @@ namespace Toma_Calin_Lab2.Models
         [Display(Name = "Last Name")]
         public string LastName { get; set; }
 
+        [Display(Name = "Full Name")]
+        public string FullName
+        {
+            get
+            {
+                return FirstName + " " + LastName;
+            }
+        }
+
         [ScaffoldColumn(false)]
         public ICollection<Book>? Books { get; set; } //navigation property
     }
