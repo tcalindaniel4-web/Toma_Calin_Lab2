@@ -24,5 +24,8 @@ namespace Toma_Calin_Lab2.Models
         [Display(Name = "Publisher")]
         public int? PublisherID { get; set; }
         public Publisher? Publisher { get; set; } //navigation property
+
+        [Display(Name = "Categories")]
+        public ICollection<BookCategory>? BookCategories { get; set; }
     }
 }
