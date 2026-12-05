@@ -1,11 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using Toma_Calin_Lab2.Data;
 using Toma_Calin_Lab2.Models;
 
 namespace Toma_Calin_Lab2.Pages_BookPages
@@ -19,11 +13,14 @@ namespace Toma_Calin_Lab2.Pages_BookPages
             _context = context;
         }
 
-        public IList<Book> Book { get;set; } = default!;
+        public IList<Book> Book { get; set; } = default!;
 
         public async Task OnGetAsync()
         {
-            Book = await _context.Book.ToListAsync();
+            Book = await _context.Book
+                .Include(b => b.Author)
+                .Include(b => b.Publisher)
+                .ToListAsync();
         }
     }
 }
